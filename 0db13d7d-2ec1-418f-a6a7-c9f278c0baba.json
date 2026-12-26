@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "806974453779",
+    "project_id": "jmj-hub-notes",
+    "storage_bucket": "jmj-hub-notes.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:806974453779:android:79b12ba10e73035dc9e7e6",
+        "android_client_info": {
+          "package_name": "com.jmj.com"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFxDCCOFejaZsRoBWJ38FNQxaF6rkcpck"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:806974453779:android:b840fddac01fc71bc9e7e6",
+        "android_client_info": {
+          "package_name": "com.jmj.hub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFxDCCOFejaZsRoBWJ38FNQxaF6rkcpck"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

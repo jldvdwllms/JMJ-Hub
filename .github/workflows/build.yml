@@ -1,5 +1,9 @@
 name: Build JMJ Hub
-on: workflow_dispatch
+on:
+  push:
+    branches: [main]
+    paths: ['JMJHub*.zip']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -7,9 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack the app
+        with:
+          fetch-depth: 0
+      - name: Unpack the newest upload
         run: |
-          zip=$(ls -t JMJHub*.zip | head -n 1)
+          zip=$(for f in JMJHub*.zip; do echo "$(git log -1 --format=%ct -- "$f") $f"; done | sort -rn | head -n 1 | cut -d' ' -f2-)
+          echo "Building from $zip"
           unzip -q "$zip" -d project
           json=$(grep -l '"package_name": *"com.jmj.hub"' -- *.json | head -n 1 || true)
           if [ -z "$json" ]; then echo "::error::No Firebase file for com.jmj.hub was uploaded"; exit 1; fi
@@ -28,4 +35,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp project/app/build/outputs/apk/release/app-release.apk JMJHub.apk
-          gh release create "build-${{ github.run_number }}" JMJHub.apk --title "JMJ Hub build ${{ github.run_number }}" --notes "Install file"
+          gh release create "build-${{ github.run_number }}" JMJHub.apk --latest --title "JMJ Hub build ${{ github.run_number }}" --notes "Install file"
